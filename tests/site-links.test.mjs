@@ -31,9 +31,19 @@ test("homepage exposes link generation and supports keyboard access",()=>{
  assert.ok(home.includes('id="project-grid"'));
  assert.ok(home.includes('id="archive-list"'));
 });
-test("headline metrics label acceptance counts as owner-reported",()=>{
- assert.match(home,/100[\s\S]*Benchmark tasks[\s\S]*reported by author/i);
- assert.match(home,/66[\s\S]*Starfish tasks[\s\S]*reported accepted/i);
- assert.match(projects.starfish.evidence,/User reports 66 accepted/);
- assert.match(projects.corgi.evidence,/User reports nine Corgi tasks/);
+test("task totals are in my voice and keep the scope of acceptance clear",()=>{
+ assert.match(home,/I’ve worked on over 100 benchmark tasks/i);
+ assert.match(home,/by my count, 66 of my Starfish tasks were accepted/i);
+ assert.match(projects.starfish.evidence,/66 accepted Starfish tasks/);
+ assert.match(projects.starfish.evidence,/individual acceptance records for the four/);
+ assert.match(projects.corgi.evidence,/I worked on nine Corgi tasks/);
+ assert.match(projects.corgi.evidence,/locally/);
+});
+
+test("portfolio copy speaks in the first person",()=>{
+ const template=readFileSync("project-page.js","utf8");
+ for(const page of [home,cards,template,JSON.stringify(projects)]) {
+   assert.doesNotMatch(page,/reported by (?:the )?author|user reports|verified by (?:the )?author|portfolio owner|recovered audit|independently reconciled/i);
+ }
+ for(const p of Object.values(projects)) assert.match(p.intro,/\b(I|my)\b/i);
 });

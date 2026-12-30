@@ -1,5 +1,5 @@
 import "/navigation.js";
-import {projects} from "/project-data.js";
+import {projects} from "/project-data.js?v=personal-1";
 const slug=document.body.dataset.project;
 const project=projects[slug];
 const mount=document.getElementById("project-detail");
@@ -11,7 +11,7 @@ const examples=project.examples.map((e,i)=>`
   <div class="detail-example-top"><span>CASE ${String(i+1).padStart(2,"0")}</span><span>${esc(e.type)}</span></div>
   <h3>${esc(e.title)}</h3>
   <p>${esc(e.detail)}</p>
-  <div class="evidence-block"><span>EVIDENCE</span><p>${esc(e.evidence)}</p><small>${esc(e.status)}</small></div>
+  <div class="evidence-block"><span>MY NOTES</span><p>${esc(e.evidence)}</p></div>
 </article>`).join("");
 const all=Object.entries(projects);
 const idx=all.findIndex(([key])=>key===slug);
@@ -30,27 +30,26 @@ mount.innerHTML=`
   </div>
   <nav class="detail-links" aria-label="On this page">
     <a href="#overview">Overview</a><a href="#examples">Examples</a>
-    <a href="#verification">Grading</a><a href="#evidence">Evidence</a>
+    <a href="#verification">Grading</a><a href="#evidence">My takeaways</a>
   </nav>
 </section>
 <section id="overview" class="detail-section shell">
   <div class="detail-section-head"><h2>Overview</h2></div>
   <div class="detail-intro"><p>${esc(project.intro)}</p><div class="detail-tags">${project.stack.map(t=>'<span>'+esc(t)+'</span>').join("")}</div></div>
 </section>
-<section class="detail-section shell"><div class="detail-section-head"><h2>Technical focus</h2></div>
+<section class="detail-section shell"><div class="detail-section-head"><h2>What I focused on</h2></div>
   <div class="detail-points">${project.focus.map((p,i)=>'<div class="detail-point"><span>'+String(i+1).padStart(2,"0")+'</span><p>'+esc(p)+'</p></div>').join("")}</div>
 </section>
 <section id="examples" class="detail-section detail-examples-wrap"><div class="shell">
-  <div class="detail-section-head"><h2>Project examples</h2><p>These examples summarize the work without sharing private code, data, or tests.</p></div>
+  <div class="detail-section-head"><h2>Examples from my work</h2><p>I’ve kept client code, data, and private tests out of these examples.</p></div>
   <div class="detail-examples">${examples}</div>
 </div></section>
-<section id="verification" class="detail-section shell"><div class="detail-section-head"><h2>Grading criteria</h2></div>
+<section id="verification" class="detail-section shell"><div class="detail-section-head"><h2>How I grade solutions</h2></div>
   <div class="detail-verifiers">${project.grader.map((g,i)=>'<div><b>'+String(i+1).padStart(2,"0")+'</b><p>'+esc(g)+'</p></div>').join("")}</div>
 </section>
 <section id="evidence" class="detail-section shell detail-integrity">
-  <div><h2>Evidence and limits</h2></div>
-  <div><p>${esc(project.evidence)}</p>
-  <p>Local tests measure the reference implementation. Client approval is recorded separately. I used AI tools during parts of development and verification.</p></div>
+  <div><h2>My takeaways</h2></div>
+  <p>${esc(project.evidence)}</p>
 </section>
 <section class="detail-nav shell">
   <a href="/projects/${esc(prev[0])}.html"><span>← PREVIOUS PROJECT</span><strong>${esc(prev[1].name)}</strong></a>

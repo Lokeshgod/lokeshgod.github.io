@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css?v=f03e589">
-  <script type="module" src="/app.js?v=f03e589"></script>
+  <script type="module" src="/app.js?v=personal-1"></script>
   <title>Lokesh Matta — AI Benchmark Engineering</title>
 </head>
 <body id="top">
@@ -73,13 +73,13 @@
       <h2 id="case-heading">Case studies</h2>
       <div class="studies">
         <a href="/projects/fenrir.html#examples">
-          <span>01 / Fenrir</span><div><h3>What caused the decoder to crash?</h3><p>A small binary input triggered an unbounded memory allocation. The task asked the agent to reproduce the crash, find its cause in C++, and preserve valid decoding behavior.</p></div><b>↗</b>
+          <span>01 / Fenrir</span><div><h3>What caused the decoder to crash?</h3><p>I traced a memory allocation failure in a C++ decoder. I then asked the agent to reproduce the crash and repair it while keeping valid inputs working.</p></div><b>↗</b>
         </a>
         <a href="/projects/starfish.html#examples">
-          <span>02 / Starfish</span><div><h3>How do you verify an engineering decision?</h3><p>For a grounding system, the grader recalculated circuit behavior and exposure across multiple scenarios. That let it check the proposed design against the physical constraints.</p></div><b>↗</b>
+          <span>02 / Starfish</span><div><h3>How do you verify an engineering decision?</h3><p>I wrote a grader that recalculated the grounding system’s behavior and checked the design against safety limits across 45 scenarios.</p></div><b>↗</b>
         </a>
         <a href="/projects/odyssey.html#examples">
-          <span>03 / Odyssey</span><div><h3>Can an event survive a crash without being counted twice?</h3><p>The tests combined revisions, replays, and restarts in a single sequence. The reference passed all 49 local checks across 12 test groups.</p></div><b>↗</b>
+          <span>03 / Odyssey</span><div><h3>Can an event survive a crash without being counted twice?</h3><p>I combined revisions, replays, and restarts in a single sequence. My reference solution passed all 49 local checks across 12 test groups.</p></div><b>↗</b>
         </a>
       </div>
     </section>
@@ -128,7 +128,7 @@
     <section class="section shell" id="archive" aria-labelledby="archive-heading">
       <div class="section-heading">
         <h2 id="archive-heading">Project archive</h2>
-        <p>Search projects, workstreams, and past applications. Entries marked pending are historical references. Inclusion here doesn’t imply client approval.</p>
+        <p>I keep my past projects and applications here. I’ve marked entries that I haven’t confirmed as pending.</p>
       </div>
       <div class="archive-toolbar">
         <label class="search-wrap"><span class="search-symbol" aria-hidden="true">⌕</span><span class="sr-only">Search historical projects</span><input id="archive-search" type="search" placeholder="Search a project or workstream…" autocomplete="off"></label>
@@ -160,9 +160,9 @@
         </div>
       </div>
       <details class="totals">
-        <summary>Project totals and verification notes</summary>
-        <p>100+ benchmark tasks reported by author across projects, including nine Corgi tasks. Of the 66 Starfish tasks reported accepted, four coding submissions have individual acceptance records. Project pages distinguish local test results from client approval.</p>
-        <p>I used AI tools for parts of the design, implementation, debugging, testing, and documentation. The public demo is an original example. Client code and private test data stay private.</p>
+        <summary>About my projects</summary>
+        <p>I’ve worked on over 100 benchmark tasks, including nine for Corgi. By my count, 66 of my Starfish tasks were accepted. I have individual acceptance records for the four examples I’ve shared. I count local test results separately from platform approvals.</p>
+        <p>I built this site to share how I work. The interactive grader is my own example, so you can try it without access to client code. I used AI tools to help with development, testing, and documentation.</p>
       </details>
     </section>
     <section class="section shell contact" id="contact">
@@ -170,6 +170,6 @@
       <a href="mailto:lokesh5649p@gmail.com" class="button primary">lokesh5649p@gmail.com <span>↗</span></a>
     </section>
   </main>
-  <footer class="shell footer-bottom"><span>© <span id="year">2026</span> Lokesh Matta</span><a href="https://github.com/Lokeshgod">GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
+  <footer class="shell footer-bottom"><span>Built by Lokesh Matta · © <span id="year">2026</span></span><a href="https://github.com/Lokeshgod">GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>

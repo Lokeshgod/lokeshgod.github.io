@@ -3,16 +3,16 @@ import "./terrain.js";
 import {runSuite} from "./demo/evaluator.mjs";
 
 const selected = [
-  ["Pluto","agents","Terminal-Bench","Build Linux tasks that test whether a coding agent can diagnose a failure, fix it, and verify the result.",["Linux","Shell","Testing"]],
-  ["Odyssey","agents","Stateful systems","Check whether an event processor can recover from a crash without losing updates or counting them twice.",["Python","Concurrency"]],
-  ["Starfish","evaluation","Scientific computing","Recompute electrical safety limits from raw observations to verify an engineering design.",["Python","Numerical methods"]],
-  ["Terminus","agents","Systems engineering","Reconcile Linux service policies and check that running the repair twice leaves the system unchanged.",["Go","systemd"]],
-  ["Torch","research","ML frameworks","Test whether custom derivatives still work when JAX transformations interact.",["JAX","Autodiff","pytest"]],
-  ["Corgi","research","Repository engineering","Evaluate changes across compiler and runtime code with tests for compatibility and regressions.",["Cython","SymPy"]],
-  ["Dynamo","evaluation","Grader reliability","Repair evaluation environments and test which incomplete solutions can slip through a grader.",["Testing","Reproducibility"]],
-  ["Fenrir","evaluation","Software reliability","Reproduce a decoder crash from a structured input and verify the fix on valid data.",["C++","libFuzzer"]],
-  ["Silver","agents","Repository tasks","Use a utility billing codebase to test real bug fixes and catch regressions.",["Git","Python"]],
-  ["Kepler","research","Mathematics","Test optimization and formal mathematics solutions against independent checks and difficult edge cases.",["Optimization","Python"]]
+  ["Pluto","agents","Terminal-Bench","I built Linux tasks where agents had to find a bug, fix it, and verify the repair from the terminal.",["Linux","Shell","Testing"]],
+  ["Odyssey","agents","Stateful systems","I tested whether an event processor could restart without losing updates or counting them twice.",["Python","Concurrency"]],
+  ["Starfish","evaluation","Scientific computing","I wrote graders that check electrical designs against the original measurements and safety limits.",["Python","Numerical methods"]],
+  ["Terminus","agents","Systems engineering","I tested whether a Go tool could apply systemd policies twice without changing files on the second run.",["Go","systemd"]],
+  ["Torch","research","ML frameworks","I checked how custom derivatives behaved when I combined JAX transformations.",["JAX","Autodiff","pytest"]],
+  ["Corgi","research","Repository engineering","I built nine tasks around compiler behavior, symbolic math, and graph transactions.",["Cython","SymPy"]],
+  ["Dynamo","evaluation","Grader reliability","I tested partial fixes to find gaps in graders and repaired the checks that missed them.",["Testing","Reproducibility"]],
+  ["Fenrir","evaluation","Software reliability","I traced a C++ decoder crash and built a task around reproducing and repairing it.",["C++","libFuzzer"]],
+  ["Silver","agents","Repository tasks","I turned billing errors in a Python repository into bug reports and regression tests.",["Git","Python"]],
+  ["Kepler","research","Mathematics","I designed math and optimization tasks and checked solutions using exact calculations.",["Optimization","Python"]]
 ].map(([name,category,field,description,tags]) => ({
   name: "Project " + name, slug: name.toLowerCase(), category, field, description, tags
 }));

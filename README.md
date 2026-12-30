@@ -3,17 +3,12 @@
 [![Portfolio](https://img.shields.io/badge/portfolio-live-b9f2c5?style=flat-square&labelColor=0b1116)](https://lokeshgod.github.io/)
 [![Verify site and demo](https://github.com/Lokeshgod/lokeshgod.github.io/actions/workflows/verify.yml/badge.svg)](https://github.com/Lokeshgod/lokeshgod.github.io/actions/workflows/verify.yml)
 
-A public, static technical portfolio for **Kumar Srivijaya Lokesh Matta**, focused on realistic software-engineering benchmarks, long-horizon AI coding-agent evaluation, automated grading, and software reliability.
+I’m Lokesh Matta. I build Terminal-Bench tasks and automated graders for AI coding agents. This is the source for [my portfolio](https://lokeshgod.github.io/).
 
-**Website:** https://lokeshgod.github.io/
-
-## Contents
-
-- **Selected work:** Ten software-agent and benchmark programs.
-- **Engineering notes:** Three high-level case studies explaining the technical evaluation approach and evidence status.
-- **Methodology:** Specifications, references, independent graders, adversarial validation, and honest calibration.
-- **Interactive lab:** An original, public replay-invariant grading example with three executable implementations and seven deterministic scenarios.
-- **Project index:** A searchable historical list of 61 project names, technical workstreams, aliases, and references, clearly distinguishing entries whose participation or details remain unconfirmed.
+- [Browse my projects](https://lokeshgod.github.io/#work) to see what I built and how I tested it.
+- [Read my case studies](https://lokeshgod.github.io/#case-studies) on a decoder crash, electrical safety checks, and recovery after a restart.
+- [Try my grader](https://lokeshgod.github.io/#lab) to compare three implementations on seven replay and ordering tests.
+- [Search my archive](https://lokeshgod.github.io/#archive) for other projects and applications.
 
 ## Local development
 
@@ -35,11 +30,9 @@ npm run check
 
 GitHub Actions runs the tests on pushes and pull requests.
 
-## Evidence and disclosure
+## About the examples
 
-The site is a professional overview rather than a distribution channel for client benchmarks. Claims of approval and local test success are deliberately distinguished. The public interactive demo is original educational code, not a copy of a paid submission. No private client datasets, solution archives, platform grader internals, or proprietary artifacts are published here.
-
-AI-assisted tools supported portions of the original benchmark development and some website implementation. All published claims should be read in the context of their stated evidence and verification limits.
+I built the demo specifically for this portfolio. I keep client code, datasets, and private tests out of this repository. I distinguish local test results from platform approvals. I used AI tools to help develop the site and parts of my benchmark work.
 
 ## Contact
 
