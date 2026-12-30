@@ -4,7 +4,7 @@ export const projects = {
     "category": "Long-horizon software engineering",
     "company": "Stream processing",
     "subtitle": "I tested whether an event processor could recover from a crash without counting an update twice.",
-    "intro": "A replay can look like a new event, especially after a restart. I wrote tests that changed earlier inputs, moved data between partitions, and brought the processor back online. Then I checked which results it kept, withdrew, or added.",
+    "intro": "An event arrives, gets counted, and then the process crashes. On restart, the sender delivers it again. I wanted to see what the agent’s fix would do if the original event had been corrected in the meantime.",
     "focus": [
       "Revision-aware event-time interval joins and differential output",
       "Exactly-once producer sequencing and payload-sensitive replay",
@@ -14,16 +14,14 @@ export const projects = {
     ],
     "examples": [
       {
-        "title": "Recovering a temporal join",
-        "type": "Stream processing",
-        "detail": "I revised earlier events and checked that the processor withdrew outdated results. I also tested whether it remembered the latest revision after compaction and restart.",
-        "evidence": "My reference scored 1.0 across 49 local cases. The untouched starter scored 0.0."
+        "title": "Which result survives?",
+        "detail": "I changed earlier inputs to a stream join and checked the output after a restart. The processor had to withdraw the old result, add the new one, and remember the revision even after it compacted the data.",
+        "evidence": "I also moved records between partitions so a solution couldn’t rely on finding an event in its original location."
       },
       {
-        "title": "What I changed after review",
-        "type": "Design revision",
-        "detail": "The first version let an agent solve too much of the problem in isolation. I revised it so that a decision about one operation affected what happened after a restart.",
-        "evidence": "I combined replay, recovery, and revision checks in the same test sequences."
+        "title": "The first version was too easy",
+        "detail": "My first submission didn’t meet the platform’s long-horizon requirement. I’d let the agent solve too many parts of the problem independently.",
+        "evidence": "For the next version I put the revision, replay, and recovery checks into the same sequence."
       }
     ],
     "grader": [
@@ -40,17 +38,14 @@ export const projects = {
       "Concurrency",
       "JSON-lines CLI"
     ],
-    "evidence": "My first submission fell short of the platform’s long-horizon requirement. I tested the revision locally and don’t have a hosted result or an agent solve rate for it.",
-    "outcome": "My reference passed all 49 checks across 12 test groups.",
-    "metric": "49 / 49",
-    "metricCaption": "Local checks passed"
+    "evidence": "My reference passed 49 of 49 local checks across 12 groups. The starter scored zero. I don’t have a hosted result for that revision."
   },
   "pluto": {
     "name": "Project Pluto",
     "category": "Terminal-based coding agents",
     "company": "AfterQuery",
     "subtitle": "I built Terminal-Bench tasks for coding agents working in Linux.",
-    "intro": "I start with a problem a developer could actually run into at the command line. The agent gets a working environment and a description of what needs to change. I leave it to the agent to inspect the files, choose a fix, and test it.",
+    "intro": "When I write a Terminal-Bench task, I give the agent a Linux shell and a problem a developer might run into. I leave out the part about where to look. Finding the right file is part of the job.",
     "focus": [
       "Terminal-driven inspection, implementation, debugging, and testing",
       "Repeatable Linux environments and bounded task scope",
@@ -60,16 +55,14 @@ export const projects = {
     ],
     "examples": [
       {
-        "title": "Setting up a terminal task",
-        "type": "Task design",
-        "detail": "I wrote the instructions around what the finished program should do. Then I put the tools and dependencies the agent needed into a repeatable Linux environment.",
-        "evidence": "I kept my solution and the hidden checks outside the files the agent could edit."
+        "title": "Getting the first failure right",
+        "detail": "I run the untouched code before I try my fix. If it stops at a missing dependency, the agent could spend the entire run fixing my setup.",
+        "evidence": "I pin the tools in Docker and repeat the run until I can reproduce the problem from a clean start."
       },
       {
-        "title": "Testing the starting code and the fix",
-        "type": "Grading",
-        "detail": "I ran the same tests on the starting code and my reference solution. That gave me a way to spot tests that passed before anyone fixed the bug.",
-        "evidence": "I used edge cases to catch partial fixes that worked on the example alone."
+        "title": "Checking the repair",
+        "detail": "I run the same tests against the starting code and my solution. Then I try a shortcut, like returning the output from the example.",
+        "evidence": "If the shortcut works on a second input, I know I’ve missed something in the grader."
       }
     ],
     "grader": [
@@ -85,17 +78,14 @@ export const projects = {
       "Docker task configurations",
       "Terminal-Bench style environments"
     ],
-    "evidence": "Before I give a task to an agent, I run the starting code and check why it fails. A missing dependency can look just like the bug I’m trying to test.",
-    "outcome": "I packaged the environment, wrote a reference solution, and built the grader.",
-    "metric": "Linux",
-    "metricCaption": "Terminal-Bench tasks"
+    "evidence": "I keep my solution and the private checks outside the directory the agent can edit."
   },
   "terminus": {
     "name": "Project Terminus — Edition 2",
     "category": "Systems engineering for AI agents",
     "company": "Snorkel AI benchmark ecosystem",
     "subtitle": "I designed a Go task around applying systemd policies safely and consistently.",
-    "intro": "My main question was what would happen if someone ran the tool twice. I set up a separate filesystem for testing, applied several layers of policy, then checked for unexpected changes to files, ownership, and symlinks.",
+    "intro": "I ran the tool twice and looked at the modification times. A file could have exactly the right contents and still get rewritten on every run. That was one of the bugs I wanted this Go task to catch.",
     "focus": [
       "Layered host/role policy resolution and deletion semantics",
       "Template unit instances and symlink correctness",
@@ -105,16 +95,14 @@ export const projects = {
     ],
     "examples": [
       {
-        "title": "unitfleet-reconcile",
-        "type": "Go and systemd",
-        "detail": "I tested how the tool combined host and role policies, handled conflicting files, and cleaned up stale links when a service changed state.",
-        "evidence": "My reference passed the Go tests and all nine external checks locally."
+        "title": "Applying a policy",
+        "detail": "The tool reads host and role policies and turns them into systemd files. I set up a separate filesystem so I could inspect the result without touching the host’s services.",
+        "evidence": "I checked which policy won when two rules disagreed, where symlinks pointed, and whether the tool left files it didn’t own alone."
       },
       {
-        "title": "Checking the task bundle",
-        "type": "Packaging",
-        "detail": "I reviewed the task bundle and checked what I could reproduce outside a container.",
-        "evidence": "I completed the static packaging checks. I couldn’t run a full container evaluation in that environment."
+        "title": "Running it again",
+        "detail": "On the second run, I expected an empty plan and no changes to file timestamps. If the tool found a conflicting file, it had to stop before writing anything.",
+        "evidence": "My reference passed the Go tests and all nine independent checks locally."
       }
     ],
     "grader": [
@@ -131,17 +119,14 @@ export const projects = {
       "Linux",
       "Task packaging"
     ],
-    "evidence": "I ran the Go tests and nine separate checks locally. I didn’t have Docker or Harbor in that environment, so I couldn’t measure how agents performed on the hosted task.",
-    "outcome": "My reference also passed the visible Go tests.",
-    "metric": "9 / 9",
-    "metricCaption": "Local verifier checks passed"
+    "evidence": "I didn’t have Docker or Harbor in that environment, so I couldn’t run the hosted agent evaluation."
   },
   "torch": {
     "name": "Project Torch",
     "category": "Machine-learning framework evaluation",
     "company": "AfterQuery",
     "subtitle": "I tested how JAX handled batching, state changes, and custom derivatives together.",
-    "intro": "A fix could work for one input and fail as soon as I batched it or took a derivative. I wrote tests around those combinations and used partial fixes to check whether the grader gave credit for the behavior that actually worked.",
+    "intro": "A JAX function can give the right answer on one input and still have a broken derivative. I wrote two tasks to see what happened when an agent had to get batching and differentiation working together.",
     "focus": [
       "JAX tracing and transformations",
       "Batched routing and functional state",
@@ -151,16 +136,14 @@ export const projects = {
     ],
     "examples": [
       {
-        "title": "Checkified Batched Routing",
-        "type": "Batched routing",
-        "detail": "I tested how routing behaved when validity checks, batches, and multiple streams interacted. I also tried partial fixes to calibrate the scoring.",
-        "evidence": "My reference passed 17 of 17 tests. Across three runs each, the starting code scored 0 and my solution scored 1."
+        "title": "Batched routing",
+        "detail": "I tested routing with different combinations of batch inputs, stream state, and validity checks. I tried partial fixes to see how much credit each one earned.",
+        "evidence": "My reference passed all 17 tests. In three runs apiece, the starter scored zero and the reference scored one."
       },
       {
-        "title": "Routed Adapter Primitive",
-        "type": "Custom derivatives",
-        "detail": "I separated tests for the new derivative behavior from regression tests for the rest of the adapter.",
-        "evidence": "My reference passed all 32 tests. On repeated runs, the starter scored 0 and my reference scored 1."
+        "title": "A custom derivative",
+        "detail": "I kept the checks for the new derivative separate from the existing adapter tests. That made it easier to see when a patch repaired one path and broke another.",
+        "evidence": "My reference passed 32 of 32 tests on repeated local runs."
       }
     ],
     "grader": [
@@ -177,17 +160,14 @@ export const projects = {
       "pytest",
       "Shell verifiers"
     ],
-    "evidence": "I ran these tests on a CPU with JAX. Some runs didn’t include Docker or Harbor, so I’m sharing the local results only.",
-    "outcome": "My reference for the routed adapter passed all 32 tests.",
-    "metric": "32 / 32",
-    "metricCaption": "Local tests passed"
+    "evidence": "I ran JAX on a CPU. Docker and Harbor weren’t available for every run, so the numbers here are local results."
   },
   "corgi": {
     "name": "Project Corgi",
     "category": "Advanced repository engineering",
     "company": "AfterQuery",
     "subtitle": "I built nine coding tasks around compilers, symbolic math, and graph transactions.",
-    "intro": "One of my Cython patches touched 23 files. The tricky part was checking that changes to the compiler still produced the right behavior at runtime. I tried incomplete fixes to see where the tests would catch them.",
+    "intro": "My reference patch for one Cython task touched 23 files. When I tried a partial fix, I wanted to know exactly what still worked. A single pass rate didn’t tell me much.",
     "focus": [
       "Compiler/runtime semantics and extension behavior",
       "Symbolic rewrite systems and independent simplification checks",
@@ -197,21 +177,18 @@ export const projects = {
     ],
     "examples": [
       {
-        "title": "Cython Native Execution Model",
-        "type": "Compiler behavior",
-        "detail": "I tested how Cython handled parallel code without the GIL, native collection conversions, and dispatch across execution modes.",
-        "evidence": "My reference patch touched 23 files. I grouped 251 hidden test cases into 28 weighted groups. I didn’t measure a live agent pass rate."
+        "title": "Cython",
+        "detail": "I split 251 hidden cases into 28 groups. Some covered parallel code running without Python’s global interpreter lock. Others covered how Cython converts collections or chooses which function to call.",
+        "evidence": "I scored the groups separately. That way a patch that handled collection conversions could earn credit even if it broke parallel execution."
       },
       {
-        "title": "SymPy E-Graph Rewrite Runtime",
-        "type": "Symbolic math",
-        "detail": "I checked how SymPy applied rewrite rules by comparing my reference implementation with partial solutions.",
-        "evidence": "My reference passed all 210 local cases. I didn’t run Docker or the platform’s similarity and difficulty checks."
+        "title": "SymPy",
+        "detail": "For the symbolic rewrite task, I checked the expressions a rewrite produced and tried partial solutions against the same cases.",
+        "evidence": "My reference passed all 210 cases locally. I didn’t run the Docker build or the hosted difficulty and similarity checks."
       },
       {
-        "title": "Versioned Transactional Graph Runtime",
-        "type": "Graph transactions",
-        "detail": "I looked at what happens to savepoints, snapshots, and the transaction log when branches merge or the database compacts old data.",
+        "title": "Graph transactions",
+        "detail": "A merge can leave the graph looking right while the history behind it is wrong. I looked at how the graph handled savepoints, snapshots, and compaction.",
         "evidence": "I reviewed 61 cases in a static audit. I didn’t run the full container build."
       }
     ],
@@ -229,17 +206,14 @@ export const projects = {
       "Multi-file patching",
       "Sealed tests"
     ],
-    "evidence": "I worked on nine Corgi tasks. The most useful feedback came from grouping tests by feature. A single score could hide a broken compiler path, but the breakdown showed me exactly which behavior failed locally.",
-    "outcome": "I’ve included three examples with my local test results and review notes.",
-    "metric": "9",
-    "metricCaption": "Tasks I worked on"
+    "evidence": "I worked on nine Corgi tasks. These are the three I can describe in detail, with the checks I ran locally."
   },
   "dynamo": {
     "name": "Project Dynamo",
     "category": "Benchmark verifier engineering",
     "company": "AfterQuery",
     "subtitle": "I repaired benchmark graders that gave incomplete fixes too much credit.",
-    "intro": "I started by looking at patches that passed the visible tests while leaving part of the bug intact. Then I tightened the task description, checked the test environment, and added cases that exposed what the patch missed.",
+    "intro": "I worked on graders that were too generous. A patch could pass the visible tests while the original bug was still there. Those patches made good test cases for the grader itself.",
     "focus": [
       "Benchmark/task packaging review",
       "Fail-to-pass vs pass-to-pass regression correctness",
@@ -249,10 +223,9 @@ export const projects = {
     ],
     "examples": [
       {
-        "title": "Catching incomplete repairs",
-        "type": "Regression testing",
-        "detail": "I traced why a partial fix could pass the visible checks and built tests around the behavior that still failed.",
-        "evidence": "I compared the results across runtimes and restarts and checked whether a hardcoded answer could earn credit."
+        "title": "Keeping the partial fix around",
+        "detail": "I ran the starting code, the partial fix, and my reference against the same tests. When the last two got the same score, I looked for an input that would separate them.",
+        "evidence": "I also checked what happened after a restart and whether the score depended on the runtime."
       }
     ],
     "grader": [
@@ -268,17 +241,14 @@ export const projects = {
       "Reproducible tasks",
       "Automated grading"
     ],
-    "evidence": "I check that a partial repair still fails the right tests. If the score changes between identical runs, I investigate the environment before I change the grading rules.",
-    "outcome": "I compared the original code, partial repairs, and reference solutions.",
-    "metric": "pytest",
-    "metricCaption": "Grader design"
+    "evidence": "If two identical runs give me different scores, I check the environment before changing the tests."
   },
   "fenrir": {
     "name": "Project Fenrir",
     "category": "Fuzzing and software reliability",
     "company": "AfterQuery",
     "subtitle": "I built a C++ debugging task around a decoder that ran out of memory.",
-    "intro": "A small input could make the decoder request several gigabytes of memory. I traced the failure through the decoder and built a task that asked the agent to reproduce the crash, repair the cause, and keep valid inputs working.",
+    "intro": "A tiny block header made a C++ decoder ask for several gigabytes of memory. I turned that failure into a debugging task for a coding agent.",
     "focus": [
       "LibFuzzer harnesses reaching real project logic",
       "Structured binary protocol processing and decoder state",
@@ -288,16 +258,14 @@ export const projects = {
     ],
     "examples": [
       {
-        "title": "Tracing the VaultWire decoder crash",
-        "type": "Crash reproduction",
-        "detail": "I followed a window length from a block header through several decoding functions to the allocation that exhausted memory.",
-        "evidence": "I reproduced the failure in the decoder on a clean build and checked the repair with the same input."
+        "title": "Following the window length",
+        "detail": "I traced the length through the decoder to the point where it allocated memory for the window. Then I reproduced the crash on a clean build.",
+        "evidence": "That step mattered because the fuzzing harness itself could fail. I needed to know where the allocation came from."
       },
       {
-        "title": "Checking the repair on other inputs",
-        "type": "Regression tests",
-        "detail": "I checked that the crash came from the decoder itself and that the repair still handled other valid inputs.",
-        "evidence": "My grader checked for changes that disabled the test harness or handled only the original failing input."
+        "title": "After the patch",
+        "detail": "I ran the original input again, then tried other inputs the decoder should still accept.",
+        "evidence": "I also checked that the repair hadn’t disabled the harness or singled out the one input I’d used to reproduce the crash."
       }
     ],
     "grader": [
@@ -314,17 +282,14 @@ export const projects = {
       "Git",
       "CI"
     ],
-    "evidence": "The model solved my task once in ten attempts in the original evaluation. The hardest part of grading was telling a genuine repair from a change that simply hid the crash.",
-    "outcome": "I traced the crash and tested a fix that kept valid inputs working.",
-    "metric": "1",
-    "metricCaption": "Accepted C++ task"
+    "evidence": "The task was accepted. In the original evaluation, the model solved it once in ten attempts."
   },
   "silver": {
     "name": "Project Silver",
     "category": "Repository-based agent evaluation",
     "company": "AfterQuery",
     "subtitle": "I turned bugs in a utility billing toolkit into coding tasks.",
-    "intro": "I picked a commit where the bug was present and another where it was fixed. I used the difference to write a bug report that described what a customer would notice and left the agent to trace the problem through the repository.",
+    "intro": "A customer can tell you their bill is wrong. They’re unlikely to know which function got the transformer ratio wrong. That’s how I approached writing bug reports for this project.",
     "focus": [
       "Creating coherent repositories with meaningful history",
       "Candidate base/fix commit selection",
@@ -334,16 +299,14 @@ export const projects = {
     ],
     "examples": [
       {
-        "title": "GridOps Meter Billing Toolkit",
-        "type": "Utility billing",
-        "detail": "I worked on transformer ratios, feeder losses, estimated meter readings, and the treatment of unassigned meters during reconciliation.",
-        "evidence": "My GridOps repository had 21 commits and passed all 25 local tests."
+        "title": "GridOps",
+        "detail": "I picked a commit where the calculation was wrong and a second one where it was fixed. I checked the same meter data against both.",
+        "evidence": "The repository covered estimated readings, feeder losses, transformer ratios, and meters that hadn’t been assigned. I prepared 21 commits and ran 25 tests, all of which passed locally on the repaired version."
       },
       {
-        "title": "Pydantic computed fields",
-        "type": "Serialization",
-        "detail": "I traced how excluding a computed field affected serialization across the schema generation code.",
-        "evidence": "I prepared the reference patch and test specification. I don’t have a final review result for this assessment."
+        "title": "Pydantic",
+        "detail": "In a separate assessment, I followed a computed field through schema generation to see when it should be left out of serialized output.",
+        "evidence": "I prepared a reference patch and a test specification. I don’t have a final review result for that assessment."
       }
     ],
     "grader": [
@@ -360,17 +323,14 @@ export const projects = {
       "Schemas",
       "Data processing"
     ],
-    "evidence": "I learned to start with the billing discrepancy a customer would see. That left the agent free to follow the calculation through the code. The 25 passing tests are from my local GridOps run.",
-    "outcome": "I prepared a repository with 21 commits and ran the billing tests locally.",
-    "metric": "25 / 25",
-    "metricCaption": "Local GridOps tests passed"
+    "evidence": "I left the file and function names out of the bug report so the agent had to follow the calculation through the code."
   },
   "kepler": {
     "name": "Project Kepler",
     "category": "Formal mathematics and optimization benchmarks",
     "company": "AfterQuery",
     "subtitle": "I designed math and optimization tasks that agents could solve in more than one way.",
-    "intro": "I wanted to know whether a solution would hold up when the inputs changed. I used exact calculations and independent checks to test mathematical identities, constraints, and optimization results across cases.",
+    "intro": "One of my Kepler tasks passed the local checks and failed review. The feedback covered two very different problems. One was where the program saved its report. The other was whether the math was hard enough.",
     "focus": [
       "Operations research and constrained optimization",
       "Algebraic/structural mathematics, proof-style validation",
@@ -381,15 +341,13 @@ export const projects = {
     "examples": [
       {
         "title": "Coupled Lifting Series",
-        "type": "Mathematical reasoning",
-        "detail": "I revised the instructions so the task asked for a general mathematical argument beyond the original numerical example.",
-        "evidence": "I checked the revised mathematics locally. I don’t have a hosted result for the latest version."
+        "detail": "I revised the problem so that solving one numerical instance wouldn’t settle it. The solution needed a mathematical argument that still held when the inputs changed.",
+        "evidence": "I checked the revised math locally. I don’t have a hosted result for the latest version."
       },
       {
         "title": "Recourse Regret Audit",
-        "type": "Quality review",
-        "detail": "I compared my local reference results with the feedback on the task’s difficulty and the location of the output report.",
-        "evidence": "The task passed the initial structural checks but failed quality review. The feedback flagged both the report path and the difficulty."
+        "detail": "This was the task that failed review. My reference solution passed the initial checks, but the report path and the difficulty both came up in feedback.",
+        "evidence": "I’d checked that the task could be solved. I still had to work out whether someone could earn the same score by taking a shortcut."
       }
     ],
     "grader": [
@@ -405,17 +363,14 @@ export const projects = {
       "Test harnesses",
       "Deterministic scoring"
     ],
-    "evidence": "One task passed my local checks and still failed review. That pushed me to check whether the problem required real mathematical reasoning and whether the instructions made the expected output clear.",
-    "outcome": "I used exact calculations to check solutions and looked for shortcuts in each task.",
-    "metric": "SymPy",
-    "metricCaption": "Reference solutions"
+    "evidence": "I used exact calculations and optimization certificates to check the answers independently."
   },
   "starfish": {
     "name": "Project Starfish — Coding",
     "category": "Scientific and engineering coding benchmarks",
     "company": "Snorkel AI",
     "subtitle": "I built scientific coding tasks from electrical measurements and engineering design problems.",
-    "intro": "My electrical engineering background shaped how I approached these tasks. I started with raw measurements and asked the agent to turn them into a diagnosis or a design decision. I wrote independent calculations to check whether the answer made physical sense.",
+    "intro": "I studied motors and transformers in college. On Starfish I got to work backwards from measurements, writing coding problems where the agent had to work out what was happening to the equipment.",
     "focus": [
       "Physical calibration and noise/transient rejection",
       "Current/voltage signal analysis and numerical reconstruction",
@@ -425,28 +380,24 @@ export const projects = {
     ],
     "examples": [
       {
-        "title": "Seasonal Substation Grounding-Grid Remediation",
-        "type": "Grounding systems",
-        "detail": "I asked the agent to evaluate a substation grounding design under changing conditions, including seasonal degradation.",
-        "evidence": "I checked touch and step exposure, grounding calculations, and branch heating across 45 combinations of conditions."
+        "title": "Substation grounding",
+        "detail": "Would the same grounding design still meet the safety limits as conditions changed? I checked 45 combinations of operating conditions and degradation.",
+        "evidence": "My grader recalculated touch and step exposure as well as the heat in each branch."
       },
       {
-        "title": "PV String Health Reconstruction",
-        "type": "Solar diagnostics",
-        "detail": "I built a task around diagnosing photovoltaic strings from current and voltage readings taken under different conditions.",
-        "evidence": "I checked the calibration, treatment of transients, and fit of the physical model against the measurements."
+        "title": "Solar strings",
+        "detail": "I used current and voltage readings taken under different conditions. A brief transient could throw off the diagnosis.",
+        "evidence": "I checked how the solution calibrated the readings, handled the transient, and fitted the physical model."
       },
       {
-        "title": "Transformer FRA Resonance Reconstruction",
-        "type": "Transformer diagnostics",
-        "detail": "I used complex transfer measurements to test how an agent estimated resonances and assessed transformer condition.",
-        "evidence": "I checked the resonance fit against the calibrated frequency response."
+        "title": "Transformer resonances",
+        "detail": "The task used measurements of a transformer’s frequency response. The agent had to estimate the resonances and assess the transformer’s condition.",
+        "evidence": "I checked the fitted resonances against the calibrated response."
       },
       {
-        "title": "Motor Current Signature Reconstruction",
-        "type": "Motor diagnostics",
-        "detail": "I combined current and vibration measurements to test whether the agent could diagnose a motor fault.",
-        "evidence": "I checked whether the diagnosis agreed with the measured slip and sideband frequencies."
+        "title": "Motor faults",
+        "detail": "I paired current readings with vibration measurements and asked the agent to diagnose the fault.",
+        "evidence": "I checked whether the diagnosis made sense given the motor’s slip and the frequencies of the sidebands."
       }
     ],
     "grader": [
@@ -462,9 +413,6 @@ export const projects = {
       "Independent verifiers",
       "Robust optimization"
     ],
-    "evidence": "By my count, I had 66 accepted Starfish tasks. I have individual acceptance records for the four examples here. In each one, I went back to the raw measurements to check the engineering decision.",
-    "outcome": "I’ve picked four examples that draw on my electrical engineering background.",
-    "metric": "66",
-    "metricCaption": "My accepted Starfish tasks"
+    "evidence": "By my count, I had 66 accepted Starfish tasks. I have individual acceptance records for the four examples here."
   }
 };

@@ -1,34 +1,19 @@
-import "./navigation.js";
-import "./terrain.js";
 import {runSuite} from "./demo/evaluator.mjs";
 
 const selected = [
-  ["Pluto","agents","Terminal-Bench","I built Linux tasks where agents had to find a bug, fix it, and verify the repair from the terminal.",["Linux","Shell","Testing"]],
-  ["Odyssey","agents","Stateful systems","I tested whether an event processor could restart without losing updates or counting them twice.",["Python","Concurrency"]],
-  ["Starfish","evaluation","Scientific computing","I wrote graders that check electrical designs against the original measurements and safety limits.",["Python","Numerical methods"]],
-  ["Terminus","agents","Systems engineering","I tested whether a Go tool could apply systemd policies twice without changing files on the second run.",["Go","systemd"]],
-  ["Torch","research","ML frameworks","I checked how custom derivatives behaved when I combined JAX transformations.",["JAX","Autodiff","pytest"]],
-  ["Corgi","research","Repository engineering","I built nine tasks around compiler behavior, symbolic math, and graph transactions.",["Cython","SymPy"]],
-  ["Dynamo","evaluation","Grader reliability","I tested partial fixes to find gaps in graders and repaired the checks that missed them.",["Testing","Reproducibility"]],
-  ["Fenrir","evaluation","Software reliability","I traced a C++ decoder crash and built a task around reproducing and repairing it.",["C++","libFuzzer"]],
-  ["Silver","agents","Repository tasks","I turned billing errors in a Python repository into bug reports and regression tests.",["Git","Python"]],
-  ["Kepler","research","Mathematics","I designed math and optimization tasks and checked solutions using exact calculations.",["Optimization","Python"]]
-].map(([name,category,field,description,tags]) => ({
-  name: "Project " + name, slug: name.toLowerCase(), category, field, description, tags
+  ["Pluto", "agents", "Writing Terminal-Bench tasks for Linux", "Shell, Docker"],
+  ["Corgi", "research", "Testing a Cython patch across 23 files", "Cython, SymPy"],
+  ["Odyssey", "agents", "Replaying events after a crash", "Python"],
+  ["Starfish", "evaluation", "Diagnosing faults from electrical measurements", "Engineering"],
+  ["Fenrir", "evaluation", "Tracing a decoder crash back to a block header", "C++, libFuzzer"],
+  ["Terminus", "agents", "Applying a systemd policy twice", "Go, Linux"],
+  ["Torch", "research", "Testing custom derivatives on batched inputs", "JAX"],
+  ["Silver", "agents", "Finding billing errors in meter data", "Python, Git"],
+  ["Dynamo", "evaluation", "Catching partial fixes that pass the visible tests", "pytest"],
+  ["Kepler", "research", "Checking an optimization result independently", "SymPy"]
+].map(([name,category,title,stack]) => ({
+  name: "Project " + name, slug: name.toLowerCase(), category, title, stack
 }));
-
-const paths = {
-  pluto: "M3 5h24v20H3z M3 10h24 M7 15l4 3-4 3m7 0h7",
-  odyssey: "M15 2 28 9 15 16 2 9Z M2 15l13 7 13-7 M2 21l13 7 13-7",
-  starfish: "M2 16h6l4-12 6 22 4-14 2 4h4",
-  terminus: "M3 6h24v7H3zM3 17h24v7H3zM8 9.5h2M8 20.5h2",
-  torch: "M3 25h24M5 21C9 5 16 27 25 4M18 4h7v7",
-  corgi: "M9 7l-7 8 7 8M21 7l7 8-7 8M18 4l-6 22",
-  dynamo: "M15 2 4 6v9q0 8 11 13 11-5 11-13V6zM9 14l4 4 8-8",
-  fenrir: "M9 3l4 4m8-4-4 4M7 15h16M4 10l3 3M4 25l3-4M26 10l-3 3M26 25l-3-4M7 15a8 8 0 0 1 16 0v4a8 8 0 0 1-16 0zM15 16v10",
-  silver: "M8 8v14m2-5q12 0 12-9M5 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0M19 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0M5 25a3 3 0 1 0 6 0 3 3 0 1 0-6 0",
-  kepler: "M3 15a12 6 0 1 0 24 0 12 6 0 1 0-24 0M15 3a6 12 0 1 0 0 24 6 12 0 1 0 0-24"
-};
 
 const categoryLabels={software:"Software & agents",coding:"Coding evaluation",stem:"Math & STEM",language:"Language & multimodal",pending:"Reference only / pending"};
 const history=[
@@ -57,41 +42,34 @@ const history=[
   ["Project Hippo Volt / VOLT","pending"],["Project Peridot67","pending"],
   ["Dolphin SRT","pending"],["Valkyrie","pending"]
 ];
-const projectGrid=document.getElementById("project-grid");
-const filterButtons=[...document.querySelectorAll("[data-filter]")];
 const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-
-const more = document.getElementById("more-projects");
-
-function renderProjects(filter = "all", expanded = false) {
-  const all = filter === "all";
-  const shown = all ? selected.slice(0, expanded ? selected.length : 3)
-                    : selected.filter(p => p.category === filter);
+const grid = document.querySelector("#project-grid");
+const more = document.querySelector("#more-projects");
+const filter = document.querySelector("#work-filter");
+const initialCount = 4;
+function renderProjects(expanded = false) {
+  const all = filter.value === "all";
+  const shown = all ? selected.slice(0, expanded ? selected.length : initialCount)
+                    : selected.filter(p => p.category === filter.value);
   more.hidden = !all;
   more.setAttribute("aria-expanded", String(expanded));
-  more.textContent = expanded ? "Show fewer projects ↑" : "View all " + selected.length + " projects ↓";
-  projectGrid.innerHTML = shown.map(p => `
-    <a class="project-card ${p.category}" href="/projects/${p.slug}.html">
-      <div class="project-meta">
-        <svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[p.slug]}"/></svg>
-        ${p.field} <span aria-hidden="true">↗</span>
-      </div>
-      <h3>${p.name}</h3>
-      <p>${p.description}</p>
-      <div class="tags">${p.tags.map(t => "<span>"+t+"</span>").join("")}</div>
+  more.textContent = expanded ? "Show fewer ↑" : "All " + selected.length + " projects ↓";
+  grid.innerHTML = shown.map(p => `
+    <a class="project" href="/projects/${p.slug}.html">
+      <span>${p.name.replace("Project ", "")}</span>
+      <h3>${p.title}</h3>
+      <small>${p.stack}</small>
+      <span aria-hidden="true">↗</span>
     </a>`).join("");
 }
-renderProjects();
-for (const b of filterButtons) b.addEventListener("click", () => {
-  for (const btn of filterButtons) btn.setAttribute("aria-pressed", String(btn === b));
-  renderProjects(b.dataset.filter);
-});
+filter.addEventListener("change", () => renderProjects());
 more.addEventListener("click", () => {
   const expand = more.getAttribute("aria-expanded") !== "true";
-  renderProjects("all", expand);
-  if (expand) projectGrid.children[3].focus();
+  renderProjects(expand);
+  if (expand) grid.children[initialCount].focus();
   else document.getElementById("work").scrollIntoView();
 });
+renderProjects();
 
 const showAll = document.getElementById("more-archive");
 const list=document.getElementById("archive-list");
@@ -112,8 +90,8 @@ function renderArchive(expanded = false){
     const href=project?'/projects/'+project.slug+'.html':null;
     const open=href?'<a class="archive-entry" href="'+href+'">':'<div class="archive-entry">';
     const close=href?'</a>':'</div>';
-    return open+'<div><strong>'+escapeHtml(name)+'</strong><span>'+escapeHtml(categoryLabels[c])+(href?' · View details ↗':'')+'</span></div><span class="entry-dot '+(c==="pending"?"pending":"")+'" aria-hidden="true"></span>'+close;
-  }).join(""):'<p class="empty-state">No projects match that search. Try a broader term or another category.</p>';
+    return open+'<div><strong>'+escapeHtml(name)+'</strong><span>'+escapeHtml(categoryLabels[c])+(href?' ↗':'')+'</span></div><span class="entry-dot '+(c==="pending"?"pending":"")+'" aria-hidden="true"></span>'+close;
+  }).join(""):'<p class="empty-state">No matches. Try another name or category.</p>';
 }
 search.addEventListener("input", () => renderArchive());
 category.addEventListener("change", () => renderArchive());
@@ -124,24 +102,19 @@ showAll.addEventListener("click", () => {
   else document.getElementById("archive").scrollIntoView();
 });
 renderArchive();
-
-const candidateName=document.getElementById("runner-name");
-const results=document.getElementById("lab-results");
-const score=document.getElementById("lab-score");
-function renderSuite(candidate){
-  const run=runSuite(candidate);
-  document.querySelectorAll(".lab-button").forEach(button => {
-    button.setAttribute("aria-pressed", String(button.id === "run-" + candidate));
-  });
-  candidateName.textContent=candidate;
-  score.textContent=run.passed+" / "+run.total+" PASSED · "+Math.round(run.reward*100)+"%";
-  results.innerHTML=run.results.map(t=>
-    '<div class="lab-result"><span class="'+(t.passed?"pass":"fail")+'">'+(t.passed?"PASS":"FAIL")+'</span>'+
-    '<span class="test-name">'+escapeHtml(t.name)+'</span></div>'
+const candidates = {starter:"Starter",partial:"Partial fix",reference:"My solution"};
+function renderSuite(name) {
+  const run = runSuite(name);
+  for (const mode of Object.keys(candidates)) {
+    document.getElementById("run-"+mode).setAttribute("aria-pressed", String(mode===name));
+  }
+  document.getElementById("lab-results").innerHTML = run.results.map(t =>
+    `<div class="result"><span>${escapeHtml(t.name)}</span><span class="${t.passed?"pass":"fail"}">${t.passed?"Pass":"Fail"}</span></div>`
   ).join("");
+  document.getElementById("lab-score").textContent = candidates[name]+" · "+run.passed+" of "+run.total+" tests passed";
 }
-for(const mode of ["starter","partial","reference"]){
+for (const mode of Object.keys(candidates)) {
   document.getElementById("run-"+mode).addEventListener("click",()=>renderSuite(mode));
 }
-
-document.getElementById("year").textContent = String(new Date().getFullYear());
+renderSuite("partial");
+if (location.hash === "#method") document.getElementById("method").open = true;

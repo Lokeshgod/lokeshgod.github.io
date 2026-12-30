@@ -1,51 +1,24 @@
-.detail-hero {padding-top:38px}
-.back-link,.detail-links {font-size:15px;color:var(--muted)}
-.detail-banner {display:grid;grid-template-columns:minmax(0,1fr) 30%;align-items:center;gap:6%;padding-block:50px}
-.detail-hero h1 {font-size:clamp(48px,5.6vw,78px);line-height:1.05;margin:16px 0 18px;letter-spacing:-.065em}
-.detail-subtitle {max-width:650px;font-size:clamp(19px,1.6vw,23px);line-height:1.45}
-.detail-metric {border:1px solid #37304e;background:linear-gradient(130deg,#201c35,#12121d);border-radius:16px;display:grid;gap:8px;padding:26px}
-.detail-metric strong {font:600 clamp(26px,3vw,42px)/1.1 var(--heading);color:var(--accent);letter-spacing:-.04em}
-.detail-metric span {font-size:16px;font-weight:500}
-.detail-metric p,.detail-section-head p,.evidence-block p {font-size:14px}
-.detail-links {display:flex;gap:clamp(12px,3vw,42px);padding-bottom:15px;flex-wrap:wrap}
-.detail-links a:hover,.back-link:hover,.detail-nav a:hover {color:var(--accent)}
-.detail-section {padding-block:48px;border-top:1px solid var(--line);display:grid;grid-template-columns:30% 1fr;gap:6%}
-.detail-section h2 {font-size:clamp(26px,2.35vw,32px)}
-.detail-tags,.detail-integrity p+p {margin-top:20px}
-.detail-point,.detail-verifiers>div {display:flex;align-items:baseline;gap:22px}
-.detail-point+.detail-point,.detail-verifiers>div+div {margin-top:17px;padding-top:17px;border-top:1px solid #ffffff10}
-.detail-point span,.detail-verifiers b,.detail-example-top,.evidence-block span,.detail-nav span {font:500 12px/1.6 var(--mono);color:var(--accent)}
-.detail-examples-wrap {display:block;background:#101018;border-bottom:1px solid var(--line)}
-.detail-section-head p {margin:10px 0 28px}
-.detail-examples {grid-template-columns:repeat(2,minmax(0,1fr))}
-.detail-example {display:flex;flex-direction:column;background:#161620;border:1px solid var(--line);padding:28px;border-radius:16px}
-.detail-example:only-child {grid-column:1/-1}
-.detail-example-top {display:flex;gap:13px;flex-wrap:wrap}
-.detail-example-top span+span {color:var(--muted)}
-.detail-example h3 {margin:17px 0 12px;font-size:24px}
-.detail-example>p {margin-bottom:22px}
-.evidence-block {margin-top:auto;border-top:1px solid #ffffff15;padding-top:18px}
-.evidence-block p {margin:8px 0}
-.evidence-block small {color:#cec9e6}
-#verification {border-top:none}
-.detail-nav {padding-block:28px 54px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.detail-nav a {display:grid;gap:8px;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
-.detail-nav a:last-child {text-align:right}
-.detail-nav strong {font:500 20px var(--heading);letter-spacing:-.03em}
-@media(max-width:870px) {
-  .detail-banner {grid-template-columns:minmax(0,1fr) 35%;gap:4%}
-  .detail-section {grid-template-columns:1fr;gap:23px}
-  .detail-metric,.detail-example {padding:19px}
-}
-@media(max-width:680px) {
-  .detail-banner,.detail-examples {grid-template-columns:minmax(0,1fr);gap:18px}
-  .detail-banner,.detail-section {padding-block:30px}
-  .detail-hero {padding-top:26px}
-  .detail-hero h1 {font-size:clamp(38px,10vw,54px)}
-  .detail-links {font-size:13px;justify-content:space-between;gap:8px}
-  .detail-nav {gap:9px;padding:12px 0 32px}
-  .detail-nav a {padding:12px}
-  .detail-nav span {font-size:10px}
-  .detail-nav strong {font-size:16px}
-  .detail-kicker {font-size:12px}
+.essay,.next {max-width:690px;margin-inline:auto}
+.essay {padding:48px 0 0}
+.essay h1 {font-size:clamp(44px,6.7vw,76px);margin:34px 0 5px;line-height:1.04}
+.back,.credit {font-size:15px;color:var(--muted)}
+.credit {margin-bottom:32px}
+.lead {font:400 clamp(23px,2.1vw,28px)/1.39 var(--serif);letter-spacing:-.018em}
+.example {margin:37px 0}
+.example h2 {margin-bottom:12px;font-size:30px}
+.essay p:not(.lead,.credit) {line-height:1.72}
+.example p:last-child {margin-bottom:0}
+#evidence {color:#495145; border-left:2px solid var(--red); padding-left:20px; margin:15px 0 38px}
+.essay h3 {font:600 16px var(--sans);letter-spacing:0;margin:16px 0 8px}
+.essay ul {padding-left:20px;margin:6px 0 22px}
+.essay li+li {margin-top:8px}
+.next {border-top:1px solid var(--line);justify-content:space-between;padding:28px 0 54px}
+.next a:last-child {text-align:right}
+@media(max-width:675px) {
+  .essay {padding-top:26px}
+  .essay h1 {margin:24px 0 9px}
+  .credit {font-size:13px;margin-bottom:24px}
+  .essay p:not(.lead,.credit) {font-size:16px}
+  .example h2 {font-size:26px}
+  .example {margin:30px 0}
 }

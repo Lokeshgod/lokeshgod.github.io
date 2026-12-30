@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 355" fill="#faf8f0" stroke="#242923" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7">
+<defs>
+ <pattern id="shade" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M-1 1l2-2M0 4l4-4M3 5l2-2" fill="none" stroke-width=".85"/></pattern>
+ <pattern id="dense" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M1 0v3" stroke-width="1.4"/></pattern>
+ <pattern id="screen" width="17" height="14" patternUnits="userSpaceOnUse"><path d="M17 0H0V14" stroke="#676f60" stroke-width=".9" fill="none"/></pattern>
+ <pattern id="desk" width="8" height="3" patternUnits="userSpaceOnUse"><path d="M0 1h7" stroke-width=".9"/></pattern>
+ <g id="screw"><circle r="3"/><path d="M-2 1l4-2" stroke-width="1.1"/></g>
+ <g id="dial">
+  <path transform="rotate(-144)" d="M0-24v4" stroke-width="1.3"/><path transform="rotate(-132)" d="M0-24v2" stroke-width="0.9"/><path transform="rotate(-120)" d="M0-24v2" stroke-width="0.9"/><path transform="rotate(-108)" d="M0-24v2" stroke-width="0.9"/><path transform="rotate(-96)" d="M0-24v4" stroke-width="1.3"/><path transform="rotate(-84)" d="M0-24v2" stroke-width="0.9"/><path transform="rotate(-72)" d="M0-24v2" stroke-width="0.9"/><path transform="rotate(-60)" d="M0-24v2" stroke-width="0.9"/><path transform="rotate(-48)" d="M0-24v4" stroke-width="1.3"/><path transform="rotate(-36)" d="M0-24v2" stroke-width="0.9"/><path transform="rotate(-24)" d="M0-24v2" stroke-width="0.9"/><path transform="rotate(-12)" d="M0-24v2" stroke-width="0.9"/><path transform="rotate(0)" d="M0-24v4" stroke-width="1.3"/><path transform="rotate(12)" d="M0-24v2" stroke-width="0.9"/><path transform="rotate(24)" d="M0-24v2" stroke-width="0.9"/><path transform="rotate(36)" d="M0-24v2" stroke-width="0.9"/><path transform="rotate(48)" d="M0-24v4" stroke-width="1.3"/><path transform="rotate(60)" d="M0-24v2" stroke-width="0.9"/><path transform="rotate(72)" d="M0-24v2" stroke-width="0.9"/><path transform="rotate(84)" d="M0-24v2" stroke-width="0.9"/><path transform="rotate(96)" d="M0-24v4" stroke-width="1.3"/><path transform="rotate(108)" d="M0-24v2" stroke-width="0.9"/><path transform="rotate(120)" d="M0-24v2" stroke-width="0.9"/><path transform="rotate(132)" d="M0-24v2" stroke-width="0.9"/><path transform="rotate(144)" d="M0-24v4" stroke-width="1.3"/>
+  <circle r="17" fill="#252a25"/><path d="M0-17h-6v34h6q25-14 0-34" fill="url(#shade)"/>
+  <circle cx="-6" r="16.5"/><circle cx="-7" cy="-.5" r="13.5" stroke-width=".8"/>
+  <path d="M-6-7v-9" stroke-width="2.6"/>
+ </g>
+ <g id="socket"><circle r="11" fill="#242923"/><circle cx="-4" r="9"/><circle cx="-5" r="6" fill="url(#shade)"/><circle cx="-6" r="3" fill="#242923"/></g>
+ <g id="switch"><rect width="16" height="10" x="-8" y="-5" fill="#252923"/><path d="M-9-5H4V4H-9z"/><path d="M-6-2H1" stroke-width="1"/></g>
+ <g id="vents"><path d="M5 0v41" stroke-width="2.4"/><path d="M10 0v41" stroke-width="2.4"/><path d="M15 0v41" stroke-width="2.4"/><path d="M20 0v41" stroke-width="2.4"/><path d="M25 0v41" stroke-width="2.4"/><path d="M30 0v41" stroke-width="2.4"/><path d="M35 0v41" stroke-width="2.4"/><path d="M40 0v41" stroke-width="2.4"/><path d="M45 0v41" stroke-width="2.4"/><path d="M50 0v41" stroke-width="2.4"/><path d="M55 0v41" stroke-width="2.4"/><path d="M60 0v41" stroke-width="2.4"/><path d="M65 0v41" stroke-width="2.4"/><path d="M70 0v41" stroke-width="2.4"/><path d="M75 0v41" stroke-width="2.4"/><path d="M80 0v41" stroke-width="2.4"/><path d="M85 0v41" stroke-width="2.4"/></g>
+</defs>
+<path d="M21 256l188-36 273 35-171 50-286-42Z" fill="url(#desk)" stroke="none"/>
+<path d="M45 256l100-39 300 36-123 45z" fill="#252923"/>
+<path d="M42 261l277 41 145-44M82 272l178 27m10 1 17 3m129-26 45-15m-432-2 34 5" stroke-width="1" fill="none"/>
+<path d="M56 242v15l26 4 7-14m180 31v12l32 4 7-18m97-38 3 15 20-3 2-16" fill="#242923"/>
+<path d="M44 66 172 18q4-2 10-1l263 36q10 1 10 10v166q0 11-8 14l-128 43Z" stroke-width="2.8"/>
+<path d="m53 65 263 38 132-46m-383 7 112-42 260 35m-9-1-115 40-242-33" fill="none" stroke-width="1.1"/>
+<path d="M324 104 453 59l1 179-132 46Z" fill="url(#shade)"/>
+<path d="M330 104l115-40v174l-115 40zM433 68v173m6-175v173" fill="none"/>
+<g transform="matrix(1 -.35 0 1 337 124)"><use href="#vents"/><use href="#vents" y="95"/><path d="M-1 49h94v33H-1z" fill="url(#dense)"/><path d="M-2 51h95l-4 20H-4z"/><path d="M0 54h89M4 68h82" stroke-width="1"/><use href="#screw" x="8" y="61"/><use href="#screw" x="78" y="61"/></g>
+<g transform="matrix(1 .14 0 1 130 46)" stroke-width="1.6"><path d="M0 1l45-23"/><path d="M15 1l45-23"/><path d="M30 1l45-23"/><path d="M45 1l45-23"/><path d="M60 1l45-23"/><path d="M75 1l45-23"/><path d="M90 1l45-23"/><path d="M105 1l45-23"/><path d="M120 1l45-23"/><path d="M135 1l45-23"/><path d="M150 1l45-23"/></g>
+<g transform="matrix(1 .14 0 1 36 65)">
+<rect width="290" height="182" rx="10" stroke-width="3"/>
+<rect x="5" y="5" width="280" height="172" rx="6" stroke-width="1.2"/>
+<path d="M11 13h268v153H11Z" stroke-width="1.4"/>
+<path d="M177 14v151M228 24v97M179 119h98M12 141h164M177 26h100M178 78h99" stroke-width="1.05"/>
+<use href="#screw" x="10" y="10"/><use href="#screw" x="280" y="10"/><use href="#screw" x="10" y="171"/><use href="#screw" x="280" y="171"/>
+<rect x="18" y="20" width="153" height="115" rx="11" fill="#252923"/>
+<rect x="21" y="22" width="146" height="109" rx="10" fill="url(#shade)"/>
+<g transform="translate(28 28)">
+<rect width="136" height="98" rx="8" fill="#f9f7ed"/>
+<rect width="136" height="98" rx="8" fill="url(#screen)"/>
+<path d="M68 0v98M0 49h136" stroke-width="1.1"/>
+<path d="M3 49h130M68 3v92" stroke-width="3.5" stroke-dasharray=".55 3.4"/>
+<path d="M1 49C13 49 13 19 25 19S37 79 49 79 61 19 73 19 85 79 97 79 109 19 121 19Q129 19 135 48" stroke="#c03719" stroke-width="2.8" fill="none"/>
+<path d="M4 14q0-10 11-10h16" fill="none" stroke-width=".9"/>
+</g>
+<g font-family="monospace" font-size="5.6" fill="#222621" stroke="none" font-weight="bold"><text x="186" y="22">VOLTS/DIV</text><text x="238" y="22">TIME/DIV</text><text x="19" y="156">POWER</text><text x="103" y="155">OSCILLOSCOPE</text><text x="191" y="130">CH 1</text><text x="240" y="130">CH 2</text></g>
+<use href="#dial" transform="translate(204 52) rotate(-37)"/><use href="#dial" transform="translate(256 52) rotate(44)"/>
+<use href="#dial" transform="translate(203 99) scale(.72)"/><use href="#dial" transform="translate(256 99) scale(.72) rotate(106)"/>
+<use href="#socket" x="202" y="148"/><use href="#socket" x="254" y="148"/><use href="#switch" x="52" y="153"/>
+<circle cx="73" cy="153" r="3.5" fill="#c03719" stroke-width="1"/>
+<path d="M12 168h257m-250 5h161M6 23v124" stroke-width="1" fill="none"/>
+</g>
+<g fill="none"><path id="wire" d="M218 244C156 274 141 305 188 319S368 310 384 324 347 354 311 329 212 285 122 309" stroke-width="6"/><path d="M218 244C156 274 141 305 188 319S368 310 384 324 347 354 311 329 212 285 122 309" stroke="#faf8f0" stroke-width="1.25" transform="translate(0 -1)"/></g>
+<g transform="translate(116 311) rotate(-13)">
+<path d="M-94 0h28" fill="none" stroke-width="2.5"/><path d="m-70-3 19-2 5-4 4 3h39l14 3v6L-3 6h-38l-5 4-5-5-19-2Z"/><path d="M-45-6V7m6-12v10m32-10v10M-30-3h19" stroke-width="1.25"/><path d="M-38 2h30v3h-30zM-5-5l14 2v6L-5 5z" fill="url(#dense)" stroke-width=".8"/></g>
+
+<path d="M230 234l-20 8q-3 4 3 9l19-6z" fill="url(#shade)"/>
+</svg>
